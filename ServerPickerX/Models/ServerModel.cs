@@ -68,6 +68,12 @@ namespace ServerPickerX.Models
                 catch (Exception ex) when(ex is OperationCanceledException) { }
             }
 
+            // A newer ping of this server cancelled this one, leave the results to it
+            if (cancelToken.IsCancellationRequested)
+            {
+                return;
+            }
+
             if (bestRelay != null)
             {
                 PacketLoss = "Probing";
@@ -95,6 +101,11 @@ namespace ServerPickerX.Models
                         }
                     }
                     catch (Exception ex) when (ex is OperationCanceledException) { }
+                }
+
+                if (cancelToken.IsCancellationRequested)
+                {
+                    return;
                 }
 
                 double lossPercent = (1 - ((double)successCount / probeCount)) * 100;
