@@ -13,8 +13,11 @@ Lightweight server picker for CS2 and Deadlock with cross-platform support for *
 ## ⬇️ Download
 ### [Releases](https://github.com/FN-FAL113/server-picker-x/releases)
 
-## 📷 Screenshot
-![ServerPickerX](https://github.com/user-attachments/assets/21a3a513-9dce-461b-a174-becddcb57f4a)
+## 📷 Screenshots
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![ServerPickerX Light Mode](readme_assets/ServerPickerX-Light.png) | ![ServerPickerX Dark Mode](readme_assets/ServerPickerX-Dark.png) |
+
 <details>
   <summary>Windows Short Demo</summary>
   
