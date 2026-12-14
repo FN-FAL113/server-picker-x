@@ -37,6 +37,8 @@ namespace ServerPickerX.Settings
 
         public virtual bool version_check_on_startup { get; set; } = true;
 
+        public virtual bool dark_mode { get; set; } = false;
+
         public virtual List<PresetModel> server_presets { get; set; } = [];
 
         public virtual Dictionary<string, string> last_selected_preset_names { get; set; } = new(StringComparer.OrdinalIgnoreCase);
@@ -97,6 +99,7 @@ namespace ServerPickerX.Settings
                     : new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 is_clustered = localSettings.is_clustered;
                 version_check_on_startup = localSettings.version_check_on_startup;
+                dark_mode = localSettings.dark_mode;
                 server_presets = localSettings.server_presets ?? [];
                 last_selected_preset_names = localSettings.last_selected_preset_names != null
                     ? new Dictionary<string, string>(localSettings.last_selected_preset_names, StringComparer.OrdinalIgnoreCase)

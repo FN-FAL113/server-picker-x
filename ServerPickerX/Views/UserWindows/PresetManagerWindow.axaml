@@ -22,8 +22,8 @@
     </Window.Resources>
 
     <Border
-        Background="#373B78"
-        BorderBrush="#575cd4"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        BorderBrush="{DynamicResource AccentBorderBrush}"
         BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions>
@@ -32,7 +32,7 @@
             </Grid.RowDefinitions>
 
             <Grid x:Name="TitleBar"
-                  Background="#373B78"
+                  Background="{DynamicResource WindowBackgroundBrush}"
                   PointerPressed="TitleBar_PointerPressed">
                 <TextBlock
                     VerticalAlignment="Center"
@@ -53,9 +53,9 @@
 
                 <Border
                     Grid.Column="0"
-                    BorderBrush="#575cd4"
+                    BorderBrush="{DynamicResource AccentBorderBrush}"
                     BorderThickness="1"
-                    Background="#4a4e8a"
+                    Background="{DynamicResource ControlBackgroundBrush}"
                     Opacity="0.95">
                     <Grid Margin="10">
                         <Grid.RowDefinitions>
@@ -147,9 +147,9 @@
 
                 <Border
                     Grid.Column="2"
-                    BorderBrush="#575cd4"
+                    BorderBrush="{DynamicResource AccentBorderBrush}"
                     BorderThickness="1"
-                    Background="#4a4e8a"
+                    Background="{DynamicResource ControlBackgroundBrush}"
                     Opacity="0.95">
                     <Grid Margin="10">
                         <Grid.RowDefinitions>

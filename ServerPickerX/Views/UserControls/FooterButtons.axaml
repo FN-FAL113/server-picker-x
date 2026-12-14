@@ -3,8 +3,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:i="https://github.com/projektanker/icons.avalonia"
+             xmlns:vm="using:ServerPickerX.ViewModels"
              mc:Ignorable="d"
-             x:Class="ServerPickerX.FooterButtons">
+             x:Class="ServerPickerX.FooterButtons"
+             x:DataType="vm:MainWindowViewModel">
     <UserControl.Styles>
 		<Style Selector="Button">
 			 <Setter Property="Background">
@@ -39,6 +41,16 @@
                 i:Attached.Icon="fa-github" 
                 FontSize="20" 
                 Click="GithubBtn_Click" />
+        <!-- The icon shows the theme a click switches to, moon for dark and sun for the default theme -->
+        <Button x:Name="DarkModeBtn"
+                Foreground="White"
+                FontSize="20"
+                Command="{Binding ToggleDarkModeAsync}">
+            <Panel>
+                <i:Icon Value="fa-moon" IsVisible="{Binding !IsDarkMode, FallbackValue=True}" />
+                <i:Icon Value="fa-sun" IsVisible="{Binding IsDarkMode, FallbackValue=False}" />
+            </Panel>
+        </Button>
         <Button x:Name="SettingsBtn"
                 Foreground="White"
                 i:Attached.Icon="fa-gear" 

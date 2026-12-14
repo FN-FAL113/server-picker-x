@@ -13,6 +13,8 @@
   <x:String x:Key="SaveButtonText">Zapisz</x:String>
   <x:String x:Key="CancelButtonText">Anuluj</x:String>
   <x:String x:Key="CheckForNewVersion">Sprawdź nową wersję podczas uruchamiania</x:String>
+  <x:String x:Key="StatusUnblocked">Odblokowany</x:String>
+  <x:String x:Key="StatusBlocked">Zablokowany</x:String>
   <x:String x:Key="ResetFirewall">Zresetuj zaporę sieciową</x:String>
   <x:String x:Key="GameModeToolTip">Wybierz Tryb gry</x:String>
   <x:String x:Key="PresetToolTip">Wybierz preset</x:String>

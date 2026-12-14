@@ -13,6 +13,8 @@
   <x:String x:Key="SaveButtonText">Сохранить</x:String>
   <x:String x:Key="CancelButtonText">Отмена</x:String>
   <x:String x:Key="CheckForNewVersion">Проверять новые версии при запуске</x:String>
+  <x:String x:Key="StatusUnblocked">Разблокирован</x:String>
+  <x:String x:Key="StatusBlocked">Заблокирован</x:String>
   <x:String x:Key="ResetFirewall">Сбросить брандмауэр</x:String>
   <x:String x:Key="GameModeToolTip">Выберите режим игры</x:String>
   <x:String x:Key="PresetToolTip">Выбрать пресет</x:String>

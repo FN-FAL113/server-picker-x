@@ -12,6 +12,7 @@ using ServerPickerX.Services.MessageBoxes;
 using ServerPickerX.Services.Processes;
 using ServerPickerX.Services.Servers;
 using ServerPickerX.Services.SystemFirewalls;
+using ServerPickerX.Services.Themes;
 using ServerPickerX.Services.Versions;
 using ServerPickerX.Services.DependencyInjection;
 using ServerPickerX.Settings;
@@ -39,6 +40,7 @@ namespace ServerPickerX
             serviceCollection.AddSingleton<IMessageBoxService, MessageBoxService>();
             serviceCollection.AddSingleton<IProcessService, ProcessService>();
             serviceCollection.AddSingleton<ILocalizationService, LocalizationService>();
+            serviceCollection.AddSingleton<IThemeService, ThemeService>();
             serviceCollection.AddSingleton<IVersionService, VersionService>();
             serviceCollection.AddSingleton<JsonSetting>();
             serviceCollection.AddSingleton<HttpClient>();

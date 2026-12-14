@@ -8,6 +8,7 @@ using ServerPickerX.Services.Localizations;
 using ServerPickerX.Services.Loggers;
 using ServerPickerX.Services.MessageBoxes;
 using ServerPickerX.Services.Servers;
+using ServerPickerX.Services.Themes;
 using ServerPickerX.Services.Versions;
 using ServerPickerX.Settings;
 using ServerPickerX.ViewModels;
@@ -46,6 +47,7 @@ namespace ServerPickerX.Views
         private readonly IMessageBoxService _messageBoxService;
         private readonly IVersionService _versionService;
         private readonly ILocalizationService _localizationService;
+        private readonly IThemeService _themeService;
         private readonly ServerDefinitionProvider _serverDefinitionProvider;
 
         // Parameterless constructor, allows design previewer to create its own instance since it doesn't support DI
@@ -59,6 +61,7 @@ namespace ServerPickerX.Views
             _messageBoxService = ServiceLocator.GetRequiredService<IMessageBoxService>();
             _versionService = ServiceLocator.GetRequiredService<IVersionService>();
             _localizationService = ServiceLocator.GetRequiredService<ILocalizationService>();
+            _themeService = ServiceLocator.GetRequiredService<IThemeService>();
             _serverDefinitionProvider = ServiceLocator.GetRequiredService<ServerDefinitionProvider>();
         }
 
@@ -68,7 +71,8 @@ namespace ServerPickerX.Views
             JsonSetting jsonSetting,
             IMessageBoxService messageBoxService,
             IVersionService versionService,
-            ILocalizationService localizationService
+            ILocalizationService localizationService,
+            IThemeService themeService
             )
         {
             InitializeComponent();
@@ -79,6 +83,7 @@ namespace ServerPickerX.Views
             _versionService = versionService;
             _jsonSetting = jsonSetting;
             _localizationService = localizationService;
+            _themeService = themeService;
             _serverDefinitionProvider = ServiceLocator.GetRequiredService<ServerDefinitionProvider>();
         }
 
@@ -173,6 +178,8 @@ namespace ServerPickerX.Views
             await _jsonSetting.LoadSettingsAsync();
 
             await SetLanguage();
+
+            await _themeService.SetDarkModeAsync(_jsonSetting.dark_mode);
 
             await ConfigureControls();
 

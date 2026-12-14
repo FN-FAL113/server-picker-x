@@ -26,8 +26,8 @@
     </Window.Resources>
 
     <Border
-        Background="#373B78"
-        BorderBrush="#575cd4"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        BorderBrush="{DynamicResource AccentBorderBrush}"
         BorderThickness="1.0">
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
@@ -38,7 +38,7 @@
             </Grid.RowDefinitions>
 
             <!-- Title Bar -->
-            <Grid Grid.Row="0" x:Name="TitleBar" Background="#373B78" PointerPressed="TitleBar_PointerPressed" >
+            <Grid Grid.Row="0" x:Name="TitleBar" Background="{DynamicResource WindowBackgroundBrush}" PointerPressed="TitleBar_PointerPressed" >
                 <ProgressBar 
                     Margin="0,-28,0,0" 
                     Height="6"
@@ -125,9 +125,9 @@
                                 MinWidth="146"
                                 Height="32"
                                 VerticalAlignment="Center"
-                                BorderBrush="#575cd4"
+                                BorderBrush="{DynamicResource AccentBorderBrush}"
                                 BorderThickness="1"
-                                Background="#804a4e8a"
+                                Background="{DynamicResource ControlTranslucentBackgroundBrush}"
                                 CornerRadius="2">
                                 <TextBlock
                                     Margin="12,0,12,0"
@@ -227,7 +227,19 @@
 							        </DataTemplate>
 							    </DataGridTemplateColumn.CellTemplate>
 							</DataGridTemplateColumn>
-							<DataGridTextColumn Width="100" Header="Status" Binding="{Binding Status}" />
+							<DataGridTemplateColumn Header="Status" SortMemberPath="Status" Width="120">
+							    <DataGridTemplateColumn.CellTemplate>
+							        <DataTemplate>
+							            <!-- Ping results set Status to ✅ or ❌, shown as an unblocked or blocked card -->
+							            <Border
+                                            Classes="status-card"
+                                            Classes.unblocked="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=✅}"
+                                            Classes.blocked="{Binding Status, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=❌}">
+							                <TextBlock />
+							            </Border>
+							        </DataTemplate>
+							    </DataGridTemplateColumn.CellTemplate>
+							</DataGridTemplateColumn>
 						</DataGrid.Columns>
 
 						<DataGrid.Styles>

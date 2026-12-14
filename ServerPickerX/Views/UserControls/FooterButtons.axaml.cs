@@ -15,6 +15,7 @@ public partial class FooterButtons : UserControl
         // Attach tooltips to the footer buttons
         ToolTip.SetTip(PaypalBtn, "Donate via PayPal");
         ToolTip.SetTip(GithubBtn, "Go to GitHub repository");
+        ToolTip.SetTip(DarkModeBtn, "Toggle dark mode");
         ToolTip.SetTip(SettingsBtn, "Open settings");
     }
 

@@ -13,6 +13,8 @@
   <x:String x:Key="SaveButtonText">保存</x:String>
   <x:String x:Key="CancelButtonText">取消</x:String>
   <x:String x:Key="CheckForNewVersion">启动时检查新版本</x:String>
+  <x:String x:Key="StatusUnblocked">已解锁</x:String>
+  <x:String x:Key="StatusBlocked">已阻止</x:String>
   <x:String x:Key="ResetFirewall">重置防火墙</x:String>
   <x:String x:Key="GameModeToolTip">选择游戏模式</x:String>
   <x:String x:Key="PresetToolTip">选择预设</x:String>

@@ -1,0 +1,52 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <Border Padding="20" Background="#373B78">
+            <!-- Add Controls for Previewer Here -->
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Border Classes="status-card unblocked">
+                    <TextBlock />
+                </Border>
+                <Border Classes="status-card blocked">
+                    <TextBlock />
+                </Border>
+            </StackPanel>
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- Add Styles Here -->
+    <!-- A status card stays hidden until a ping result gives it the unblocked or blocked class -->
+    <Style Selector="Border.status-card">
+        <Setter Property="IsVisible" Value="False"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,2"/>
+        <Setter Property="Margin" Value="12,0,0,0"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.status-card TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <Style Selector="Border.status-card.unblocked">
+        <Setter Property="IsVisible" Value="True"/>
+        <Setter Property="Background" Value="#3322C55E"/>
+        <Setter Property="BorderBrush" Value="#22C55E"/>
+    </Style>
+    <Style Selector="Border.status-card.unblocked TextBlock">
+        <Setter Property="Foreground" Value="#86EFAC"/>
+        <Setter Property="Text" Value="{DynamicResource StatusUnblocked}"/>
+    </Style>
+
+    <Style Selector="Border.status-card.blocked">
+        <Setter Property="IsVisible" Value="True"/>
+        <Setter Property="Background" Value="#33EF4444"/>
+        <Setter Property="BorderBrush" Value="#EF4444"/>
+    </Style>
+    <Style Selector="Border.status-card.blocked TextBlock">
+        <Setter Property="Foreground" Value="#FCA5A5"/>
+        <Setter Property="Text" Value="{DynamicResource StatusBlocked}"/>
+    </Style>
+</Styles>
