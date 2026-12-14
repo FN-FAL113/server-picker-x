@@ -38,8 +38,8 @@
 
     <Border 
         Classes="wBorder" 
-        Background="#373B78"
-        BorderBrush="#575cd4"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        BorderBrush="{DynamicResource AccentBorderBrush}"
         BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions>
@@ -51,7 +51,7 @@
 
             <!-- Title Bar -->
             <Grid x:Name="TitleBar" 
-                  Background="#373B78" 
+                  Background="{DynamicResource WindowBackgroundBrush}" 
                   PointerPressed="TitleBar_PointerPressed">
                 <TextBlock 
                     VerticalAlignment="Center" 

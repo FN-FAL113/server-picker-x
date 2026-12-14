@@ -13,6 +13,8 @@
   <x:String x:Key="SaveButtonText">Spara</x:String>
   <x:String x:Key="CancelButtonText">Avbryt</x:String>
   <x:String x:Key="CheckForNewVersion">Kontrollera efter ny version vid start</x:String>
+  <x:String x:Key="StatusUnblocked">Avblockerad</x:String>
+  <x:String x:Key="StatusBlocked">Blockerad</x:String>
   <x:String x:Key="ResetFirewall">Återställ brandvägg</x:String>
   <x:String x:Key="GameModeToolTip">Välj spelläge</x:String>
   <x:String x:Key="PresetToolTip">Välj förinställning</x:String>

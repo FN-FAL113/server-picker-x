@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Collections.ObjectModel;
 using ServerPickerX.Models;
 using ServerPickerX.Services.Localizations;
+using ServerPickerX.Services.Themes;
 
 namespace ServerPickerX.Tests.ViewModels
 {
@@ -21,6 +22,7 @@ namespace ServerPickerX.Tests.ViewModels
         private readonly Mock<ILocalizationService> _localizationService;
         private readonly Mock<IServerDataService> _serverDataService;
         private readonly Mock<ISystemFirewallService> _systemFirewallService;
+        private readonly Mock<IThemeService> _themeService;
         private readonly Mock<JsonSetting> _jsonSetting;
         private readonly MainWindowViewModel _vm;
 
@@ -32,6 +34,7 @@ namespace ServerPickerX.Tests.ViewModels
             _localizationService = new Mock<ILocalizationService>();
             _serverDataService = new Mock<IServerDataService>();
             _systemFirewallService = new Mock<ISystemFirewallService>();
+            _themeService = new Mock<IThemeService>();
             _jsonSetting = new Mock<JsonSetting>();
 
             _vm = new MainWindowViewModel(
@@ -40,6 +43,7 @@ namespace ServerPickerX.Tests.ViewModels
                 _localizationService.Object,
                 _serverDataService.Object,
                 _systemFirewallService.Object,
+                _themeService.Object,
                 _jsonSetting.Object
                 );
         }
@@ -488,6 +492,77 @@ namespace ServerPickerX.Tests.ViewModels
 
             Assert.Single(filtered);
             Assert.Contains(s1, filtered);
+        }
+
+        [Fact]
+        public void Test_Constructor_LoadsDarkModeFromSettings()
+        {
+            // Arrange
+            _jsonSetting.SetupGet(i => i.dark_mode).Returns(true);
+
+            // Act
+            var vm = new MainWindowViewModel(
+                _loggerService.Object,
+                _messageBoxService.Object,
+                _localizationService.Object,
+                _serverDataService.Object,
+                _systemFirewallService.Object,
+                _themeService.Object,
+                _jsonSetting.Object
+                );
+
+            // Assert
+            Assert.True(vm.IsDarkMode);
+        }
+
+        [Fact]
+        public async Task Test_ToggleDarkModeAsync_SwitchesAndSavesTheme()
+        {
+            // Arrange - Dark mode is off by default
+            // Keep the dark_mode property stateful so the saved value can be read back
+            _jsonSetting.SetupProperty(i => i.dark_mode, false);
+
+            // Act
+            await _vm.ToggleDarkModeAsync();
+
+            // Assert
+            _themeService.Verify(i => i.SetDarkModeAsync(true), Times.Once);
+            Assert.True(_vm.IsDarkMode);
+            Assert.True(_jsonSetting.Object.dark_mode);
+
+            // Act - Toggle back to the default theme
+            await _vm.ToggleDarkModeAsync();
+
+            // Assert
+            _themeService.Verify(i => i.SetDarkModeAsync(false), Times.Once);
+            Assert.False(_vm.IsDarkMode);
+            Assert.False(_jsonSetting.Object.dark_mode);
+            _messageBoxService.Verify(
+                i => i.ShowMessageBoxAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Icon>()),
+                Times.Never
+                );
+        }
+
+        [Fact]
+        public async Task Test_ToggleDarkModeAsync_KeepsTheme_WhenSwitchFails()
+        {
+            // Arrange
+            _jsonSetting.SetupProperty(i => i.dark_mode, false);
+            _themeService
+                .Setup(i => i.SetDarkModeAsync(It.IsAny<bool>()))
+                .ThrowsAsync(new InvalidOperationException("Theme resource not found"));
+
+            // Act
+            await _vm.ToggleDarkModeAsync();
+
+            // Assert
+            Assert.False(_vm.IsDarkMode);
+            Assert.False(_jsonSetting.Object.dark_mode);
+            _loggerService.Verify(i => i.LogErrorAsync(It.IsAny<string>(), "Theme resource not found"), Times.Once);
+            _messageBoxService.Verify(
+                i => i.ShowMessageBoxAsync("Error", It.IsAny<string>(), It.IsAny<Icon>()),
+                Times.Once
+                );
         }
 
         // Pinging is fire-and-forget, a ping is running until its Status is set and Ping no longer reads "Pinging server"

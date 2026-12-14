@@ -9,6 +9,7 @@ using ServerPickerX.Services.Loggers;
 using ServerPickerX.Services.MessageBoxes;
 using ServerPickerX.Services.Servers;
 using ServerPickerX.Services.SystemFirewalls;
+using ServerPickerX.Services.Themes;
 using ServerPickerX.Settings;
 using System;
 using System.Collections;
@@ -66,6 +67,9 @@ namespace ServerPickerX.ViewModels
         [NotifyPropertyChangedFor(nameof(CanSelectPresets))]
         public bool hasPresets = false;
 
+        [ObservableProperty]
+        public bool isDarkMode = false;
+
         // Dependent/Computed prop for main UI buttons `IsEnabled` state
         public bool IsOperationAllowed => !PendingOperation && ServerModelsInitialized;
 
@@ -76,6 +80,7 @@ namespace ServerPickerX.ViewModels
         private readonly ILocalizationService _localizationService;
         private readonly IServerDataService _serverDataService;
         private readonly ISystemFirewallService _systemFirewallService;
+        private readonly IThemeService _themeService;
         private readonly JsonSetting _jsonSetting;
 
         // Parameterless constructor, allows design previewer to instantiate this class since it doesn't support DI
@@ -86,7 +91,10 @@ namespace ServerPickerX.ViewModels
             _localizationService = ServiceLocator.GetRequiredService<ILocalizationService>();
             _serverDataService = ServiceLocator.GetRequiredService<IServerDataService>();
             _systemFirewallService = ServiceLocator.GetRequiredService<ISystemFirewallService>();
+            _themeService = ServiceLocator.GetRequiredService<IThemeService>();
             _jsonSetting = ServiceLocator.GetRequiredService<JsonSetting>();
+
+            IsDarkMode = _jsonSetting.dark_mode;
         }
 
         // DI constructor, allows inversion of control and unit tests mocking
@@ -96,6 +104,7 @@ namespace ServerPickerX.ViewModels
             ILocalizationService localizationService,
             IServerDataService serverDataService,
             ISystemFirewallService systemFirewallService,
+            IThemeService themeService,
             JsonSetting jsonSetting
             )
         {
@@ -104,7 +113,10 @@ namespace ServerPickerX.ViewModels
             _localizationService = localizationService;
             _serverDataService = serverDataService;
             _systemFirewallService = systemFirewallService;
+            _themeService = themeService;
             _jsonSetting = jsonSetting;
+
+            IsDarkMode = _jsonSetting.dark_mode;
         }
 
         public async Task LoadServersAsync()
@@ -122,6 +134,32 @@ namespace ServerPickerX.ViewModels
         public async Task ClusterUnclusterServersAsync()
         {
             await SetClusterStateAsync(!_jsonSetting.is_clustered, true);
+        }
+
+        [RelayCommand]
+        public async Task ToggleDarkModeAsync()
+        {
+            bool darkMode = !IsDarkMode;
+
+            try
+            {
+                // Switch the theme first so a failed switch is not saved
+                await _themeService.SetDarkModeAsync(darkMode);
+
+                IsDarkMode = darkMode;
+                _jsonSetting.dark_mode = darkMode;
+
+                await _jsonSetting.SaveSettingsAsync();
+            }
+            catch (Exception ex)
+            {
+                await _loggerService.LogErrorAsync("An error has occurred while toggling dark mode.", ex.Message);
+
+                await _messageBoxService.ShowMessageBoxAsync(
+                    "Error",
+                    "Oops! Something went wrong. Please upload the log file to GitHub."
+                    );
+            }
         }
 
         public async Task SetClusterStateAsync(bool isClustered, bool shouldUnblockCurrentServers)

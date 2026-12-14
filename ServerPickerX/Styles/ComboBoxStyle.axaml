@@ -17,13 +17,9 @@
         <Style.Resources>
 			<SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground">White</SolidColorBrush>
         </Style.Resources>
-        <Setter Property="BorderBrush" Value="#575cd4"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}"/>
         <Setter Property="Foreground" Value="White"/>
-        <Setter Property="Background">
-            <Setter.Value>
-				<SolidColorBrush Color="#4a4e8a" Opacity="0.5" />
-            </Setter.Value>
-        </Setter> 
+        <Setter Property="Background" Value="{DynamicResource ControlTranslucentBackgroundBrush}"/>
         <Setter Property="FontSize" Value="14"/>
 
         <!-- set style when hovered or focused -->

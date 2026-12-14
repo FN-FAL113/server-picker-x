@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- ThemeName identifies a theme dictionary so ThemeService can swap it at runtime -->
+  <x:String x:Key="ThemeName">Dark</x:String>
+  <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#1E1F26" />
+  <SolidColorBrush x:Key="AccentBorderBrush" Color="#43465A" />
+  <SolidColorBrush x:Key="ControlBackgroundBrush" Color="#2C2E38" />
+  <SolidColorBrush x:Key="ControlTranslucentBackgroundBrush" Color="#2C2E38" Opacity="0.8" />
+  <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#15161B" />
+</ResourceDictionary>

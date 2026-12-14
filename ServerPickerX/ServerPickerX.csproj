@@ -30,6 +30,7 @@
 	    <AvaloniaResource Include="Assets\**" />
         <AvaloniaResource Include="Styles\**" />
 	    <AvaloniaResource Include="Locales\**" />
+	    <AvaloniaResource Include="Themes\**" />
     </ItemGroup>
 
     <ItemGroup>

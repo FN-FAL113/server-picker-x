@@ -16,7 +16,7 @@
         <Setter Property="HeadersVisibility" Value="Column" />
     </Style>
     <Style Selector="DataGrid.preset-grid DataGridColumnHeader">
-        <Setter Property="Background" Value="#1A1D40" />
+        <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
@@ -25,11 +25,11 @@
         <Setter Property="Foreground" Value="White" />
     </Style>
     <Style Selector="DataGrid.preset-grid TextBox">
-        <Setter Property="Background" Value="#1A1D40" />
+        <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="BorderBrush" Value="#00d9ff" />
         <Setter Property="CaretBrush" Value="White" />
-        <Setter Property="SelectionBrush" Value="#575cd4" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentBorderBrush}" />
     </Style>
     <Style Selector="CheckBox.preset-toggle">
         <Setter Property="Foreground" Value="White" />

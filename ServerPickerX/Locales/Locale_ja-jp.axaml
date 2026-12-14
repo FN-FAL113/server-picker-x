@@ -13,6 +13,8 @@
   <x:String x:Key="SaveButtonText">保存</x:String>
   <x:String x:Key="CancelButtonText">キャンセル</x:String>
   <x:String x:Key="CheckForNewVersion">起動時に新しいバージョンを確認</x:String>
+  <x:String x:Key="StatusUnblocked">解除済み</x:String>
+  <x:String x:Key="StatusBlocked">ブロック中</x:String>
   <x:String x:Key="ResetFirewall">ファイアウォールをリセット</x:String>
   <x:String x:Key="GameModeToolTip">ゲームモードを選択</x:String>
   <x:String x:Key="PresetToolTip">プリセットを選択</x:String>

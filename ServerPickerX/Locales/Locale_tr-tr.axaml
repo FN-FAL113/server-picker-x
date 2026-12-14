@@ -13,6 +13,8 @@
   <x:String x:Key="SaveButtonText">Kaydet</x:String>
   <x:String x:Key="CancelButtonText">İptal</x:String>
   <x:String x:Key="CheckForNewVersion">Başlangıçta yeni versiyonları denetle</x:String>
+  <x:String x:Key="StatusUnblocked">Engellenmedi</x:String>
+  <x:String x:Key="StatusBlocked">Engellendi</x:String>
   <x:String x:Key="ResetFirewall">Güvenlik duvarını sıfırla</x:String>
   <x:String x:Key="GameModeToolTip">Oyunu seç</x:String>
   <x:String x:Key="PresetToolTip">Ön ayar seç</x:String>
