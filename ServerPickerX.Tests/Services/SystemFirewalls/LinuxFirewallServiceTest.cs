@@ -258,6 +258,49 @@ namespace ServerPickerX.Tests.Services.SystemFirewalls
             _messageBoxService.Verify(i => i.ShowMessageBoxAsync(It.IsAny<string>(), It.IsAny<string>(), Icon.Success), Times.Never);
         }
 
+        // Runs on every OS, the release binaries are built on Windows where the source has CRLF line endings
+        // and the scripts sent to sh carried them (syntax error near unexpected token $'do\r')
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Test_Scripts_ArePassedToShellWithLfLineEndings(bool isBlocking)
+        {
+            // Arrange
+            // Every process points to a missing program so nothing runs, the script is read from the shell's arguments
+            List<Process> processes = [];
+            Mock<IProcessService> processService = new();
+            processService
+                .Setup(i => i.CreateProcess(It.IsAny<string>()))
+                .Returns((string filename) =>
+                {
+                    Process process = new ProcessService().CreateProcess(Path.Combine(_tempDirectory, "missing", Path.GetFileName(filename)));
+                    processes.Add(process);
+
+                    return process;
+                });
+
+            LinuxFirewallService service = new(
+                _loggerService.Object,
+                _localizationService.Object,
+                _messageBoxService.Object,
+                processService.Object
+                );
+            var servers = CreateServers(["10.0.0.1"]);
+
+            // Act
+            await Assert.ThrowsAnyAsync<Exception>(() => isBlocking
+                ? service.BlockServersAsync(servers)
+                : service.UnblockServersAsync(servers));
+
+            // Assert
+            // The last process is the shell (directly, through sudo or through pkexec), the script follows "-c"
+            List<string> arguments = processes.Last().StartInfo.ArgumentList.ToList();
+            string script = arguments[arguments.IndexOf("-c") + 1];
+
+            Assert.Contains("\n", script);
+            Assert.DoesNotContain("\r", script);
+        }
+
         private static ObservableCollection<ServerModel> CreateServers(params string[][] relayAddresses)
         {
             return new(relayAddresses.Select((addresses, index) => new ServerModel
