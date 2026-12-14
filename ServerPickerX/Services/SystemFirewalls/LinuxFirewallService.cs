@@ -27,21 +27,23 @@ namespace ServerPickerX.Services.SystemFirewalls
         // Rules go to the top of INPUT, firewall managers like ufw accept replies to outgoing traffic in their own rules
         // near the top so a rule appended below them never matches. Existing copies are removed first so rules
         // appended by older versions move up instead of being kept in place
-        private const string _blockScript = """
+        // Raw string literals keep the line endings of this source file, a Windows checkout has CRLF and sh rejects the
+        // carriage returns (syntax error near unexpected token $'do\r'), so every script is normalized to LF
+        private static readonly string _blockScript = """
             for ip do
                 while iptables -D INPUT -s "$ip" -j DROP 2>/dev/null; do :; done
                 iptables -I INPUT -s "$ip" -j DROP || exit
             done
-            """;
+            """.ReplaceLineEndings("\n");
 
         // Removes every copy of a rule and skips addresses that are not blocked
-        private const string _unblockScript = """
+        private static readonly string _unblockScript = """
             for ip do
                 while iptables -C INPUT -s "$ip" -j DROP 2>/dev/null; do
                     iptables -D INPUT -s "$ip" -j DROP || exit
                 done
             done
-            """;
+            """.ReplaceLineEndings("\n");
 
         private const string _resetScript = "iptables -F";
 
