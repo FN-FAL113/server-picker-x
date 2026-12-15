@@ -7,6 +7,7 @@ using ServerPickerX.Services.DependencyInjection;
 using ServerPickerX.Services.Localizations;
 using ServerPickerX.Services.Loggers;
 using ServerPickerX.Services.MessageBoxes;
+using ServerPickerX.Services.Pings;
 using ServerPickerX.Services.Servers;
 using ServerPickerX.Services.SystemFirewalls;
 using ServerPickerX.Services.Themes;
@@ -80,6 +81,7 @@ namespace ServerPickerX.ViewModels
         private readonly ILocalizationService _localizationService;
         private readonly IServerDataService _serverDataService;
         private readonly ISystemFirewallService _systemFirewallService;
+        private readonly IPingService _pingService;
         private readonly IThemeService _themeService;
         private readonly JsonSetting _jsonSetting;
 
@@ -91,6 +93,7 @@ namespace ServerPickerX.ViewModels
             _localizationService = ServiceLocator.GetRequiredService<ILocalizationService>();
             _serverDataService = ServiceLocator.GetRequiredService<IServerDataService>();
             _systemFirewallService = ServiceLocator.GetRequiredService<ISystemFirewallService>();
+            _pingService = ServiceLocator.GetRequiredService<IPingService>();
             _themeService = ServiceLocator.GetRequiredService<IThemeService>();
             _jsonSetting = ServiceLocator.GetRequiredService<JsonSetting>();
 
@@ -104,6 +107,7 @@ namespace ServerPickerX.ViewModels
             ILocalizationService localizationService,
             IServerDataService serverDataService,
             ISystemFirewallService systemFirewallService,
+            IPingService pingService,
             IThemeService themeService,
             JsonSetting jsonSetting
             )
@@ -113,6 +117,7 @@ namespace ServerPickerX.ViewModels
             _localizationService = localizationService;
             _serverDataService = serverDataService;
             _systemFirewallService = systemFirewallService;
+            _pingService = pingService;
             _themeService = themeService;
             _jsonSetting = jsonSetting;
 
@@ -308,7 +313,7 @@ namespace ServerPickerX.ViewModels
             {
                 foreach (ServerModel serverModel in serverModels)
                 {
-                    serverModel.PingServer();
+                    serverModel.PingServer(_pingService);
                 }
             }
             catch (InvalidOperationException)
@@ -324,7 +329,7 @@ namespace ServerPickerX.ViewModels
                 return;
             }
 
-            SelectedDataGridServerModel.PingServer();
+            SelectedDataGridServerModel.PingServer(_pingService);
         }
 
         [RelayCommand]

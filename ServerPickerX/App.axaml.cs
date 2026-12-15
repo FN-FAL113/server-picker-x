@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using ServerPickerX.Services.Localizations;
 using ServerPickerX.Services.Loggers;
 using ServerPickerX.Services.MessageBoxes;
+using ServerPickerX.Services.Pings;
 using ServerPickerX.Services.Processes;
 using ServerPickerX.Services.Servers;
 using ServerPickerX.Services.SystemFirewalls;
@@ -44,6 +45,11 @@ namespace ServerPickerX
             serviceCollection.AddSingleton<IVersionService, VersionService>();
             serviceCollection.AddSingleton<JsonSetting>();
             serviceCollection.AddSingleton<HttpClient>();
+
+            // Linux pings through one shared ICMP socket so carrier grade NATs see a single session instead of one per request
+            serviceCollection.AddSingleton<IPingService>(serviceProvider => OperatingSystem.IsLinux()
+                ? new IcmpSocketPingService(serviceProvider.GetRequiredService<ILoggerService>())
+                : new SystemPingService());
 
             // Register a provider that loads definitions once and expose it as a singleton
             serviceCollection.AddSingleton<ServerDefinitionProvider>();

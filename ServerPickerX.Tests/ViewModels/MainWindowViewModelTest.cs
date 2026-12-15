@@ -1,6 +1,7 @@
 using Moq;
 using ServerPickerX.Services.Loggers;
 using ServerPickerX.Services.MessageBoxes;
+using ServerPickerX.Services.Pings;
 using ServerPickerX.Services.Servers;
 using ServerPickerX.Services.SystemFirewalls;
 using ServerPickerX.Settings;
@@ -9,6 +10,7 @@ using ServerPickerX.Factories.Models;
 using MsBox.Avalonia.Enums;
 using System.Reflection;
 using System.Collections.ObjectModel;
+using System.Net;
 using ServerPickerX.Models;
 using ServerPickerX.Services.Localizations;
 using ServerPickerX.Services.Themes;
@@ -22,6 +24,7 @@ namespace ServerPickerX.Tests.ViewModels
         private readonly Mock<ILocalizationService> _localizationService;
         private readonly Mock<IServerDataService> _serverDataService;
         private readonly Mock<ISystemFirewallService> _systemFirewallService;
+        private readonly Mock<IPingService> _pingService;
         private readonly Mock<IThemeService> _themeService;
         private readonly Mock<JsonSetting> _jsonSetting;
         private readonly MainWindowViewModel _vm;
@@ -34,8 +37,14 @@ namespace ServerPickerX.Tests.ViewModels
             _localizationService = new Mock<ILocalizationService>();
             _serverDataService = new Mock<IServerDataService>();
             _systemFirewallService = new Mock<ISystemFirewallService>();
+            _pingService = new Mock<IPingService>();
             _themeService = new Mock<IThemeService>();
             _jsonSetting = new Mock<JsonSetting>();
+
+            // Every relay answers, the ping service itself is tested on its own
+            _pingService
+                .Setup(i => i.SendPingAsync(It.IsAny<IPAddress>(), It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(1L);
 
             _vm = new MainWindowViewModel(
                 _loggerService.Object,
@@ -43,6 +52,7 @@ namespace ServerPickerX.Tests.ViewModels
                 _localizationService.Object,
                 _serverDataService.Object,
                 _systemFirewallService.Object,
+                _pingService.Object,
                 _themeService.Object,
                 _jsonSetting.Object
                 );
@@ -507,6 +517,7 @@ namespace ServerPickerX.Tests.ViewModels
                 _localizationService.Object,
                 _serverDataService.Object,
                 _systemFirewallService.Object,
+                _pingService.Object,
                 _themeService.Object,
                 _jsonSetting.Object
                 );

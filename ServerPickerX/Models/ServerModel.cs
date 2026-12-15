@@ -1,9 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using ServerPickerX.Services.Pings;
 using System;
 using System.Collections.Generic;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace ServerPickerX.Models
 {
@@ -28,9 +29,15 @@ namespace ServerPickerX.Models
 
         public List<RelayModel> RelayModels { get; set; } = [];
 
+        // Only this many servers are pinged at once, pinging every server's relays together sends hundreds of
+        // requests in a burst and networks behind carrier grade NAT start refusing them
+        public const int MaxConcurrentServerPings = 8;
+
+        private static readonly SemaphoreSlim _pingLimiter = new(MaxConcurrentServerPings);
+
         private CancellationTokenSource? _cancelTokenSource;
 
-        public async void PingServer()
+        public async void PingServer(IPingService pingService)
         {
             if (this._cancelTokenSource != null)
             {
@@ -40,10 +47,30 @@ namespace ServerPickerX.Models
             this._cancelTokenSource = new CancellationTokenSource();
             var cancelToken = this._cancelTokenSource.Token;
 
-            using var ping = new Ping();
-
             Ping = "Pinging server";
 
+            try
+            {
+                await _pingLimiter.WaitAsync(cancelToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // A newer ping of this server replaced this one while it was waiting for its turn
+                return;
+            }
+
+            try
+            {
+                await PingRelaysAsync(pingService, cancelToken);
+            }
+            finally
+            {
+                _pingLimiter.Release();
+            }
+        }
+
+        private async Task PingRelaysAsync(IPingService pingService, CancellationToken cancelToken)
+        {
             RelayModel? bestRelay = null;
             long bestRtt = long.MaxValue;
 
@@ -52,16 +79,15 @@ namespace ServerPickerX.Models
             {
                 try
                 {
-                    var res = await ping.SendPingAsync(
-                        address: IPAddress.Parse(relay.IPv4), 
-                        timeout: TimeSpan.FromMilliseconds(800), 
-                        options: new PingOptions(), 
-                        cancellationToken: cancelToken
+                    long? rtt = await pingService.SendPingAsync(
+                        IPAddress.Parse(relay.IPv4),
+                        TimeSpan.FromMilliseconds(800),
+                        cancelToken
                         );
 
-                    if (res.Status == IPStatus.Success && res.RoundtripTime >= 0 && res.RoundtripTime < bestRtt)
+                    if (rtt != null && rtt < bestRtt)
                     {
-                        bestRtt = res.RoundtripTime;
+                        bestRtt = rtt.Value;
                         bestRelay = relay;
                     }
                 }
@@ -87,17 +113,16 @@ namespace ServerPickerX.Models
                 {
                     try
                     {
-                        var res = await ping.SendPingAsync(
-                            address: IPAddress.Parse(bestRelay.IPv4), 
-                            timeout: TimeSpan.FromMilliseconds(2000), 
-                            options: new PingOptions(), 
-                            cancellationToken: cancelToken
+                        long? rtt = await pingService.SendPingAsync(
+                            IPAddress.Parse(bestRelay.IPv4),
+                            TimeSpan.FromMilliseconds(2000),
+                            cancelToken
                             );
 
-                        if (res.Status == IPStatus.Success && res.RoundtripTime >= 0)
+                        if (rtt != null)
                         {
                             successCount++;
-                            finalBestRtt = Math.Min(finalBestRtt, res.RoundtripTime);
+                            finalBestRtt = Math.Min(finalBestRtt, rtt.Value);
                         }
                     }
                     catch (Exception ex) when (ex is OperationCanceledException) { }
