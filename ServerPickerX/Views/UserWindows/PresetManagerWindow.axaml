@@ -9,7 +9,7 @@
         x:Class="ServerPickerX.Views.PresetManagerWindow"
         x:DataType="viewmodels:PresetManagerWindowViewModel"
         FontWeight="SemiBold"
-        Width="996"
+        Width="1020"
         Height="610"
         WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True"
@@ -157,21 +157,52 @@
                             <RowDefinition />
                         </Grid.RowDefinitions>
 
+                        <!-- One toolbar row level with the preset list's buttons: marking actions on the left,
+                             the cluster toggle pinned right since it changes the view and clears the preset -->
                         <Grid ColumnDefinitions="*,Auto">
-                            <TextBlock
-                                Foreground="White"
-                                FontSize="14"
-                                FontWeight="SemiBold"
-                                VerticalAlignment="Center"
-                                Text="{DynamicResource PresetServersHeader}" />
+                            <!-- Wraps when translated labels do not fit on one line -->
+                            <WrapPanel
+                                ItemSpacing="2"
+                                LineSpacing="2">
+                                <Button
+                                    Classes="main-btn"
+                                    Content="{DynamicResource BlockAll}"
+                                    ToolTip.Tip="{DynamicResource PresetEditToolTip}"
+                                    IsEnabled="{Binding CanEditPreset}"
+                                    Click="BlockAllBtn_Click"
+                                    Foreground="White" />
+                                <Button
+                                    Classes="main-btn"
+                                    Content="{DynamicResource BlockSelected}"
+                                    ToolTip.Tip="{DynamicResource PresetEditToolTip}"
+                                    IsEnabled="{Binding CanEditPreset}"
+                                    Click="BlockSelectedBtn_Click"
+                                    Foreground="White" />
+                                <Button
+                                    Classes="main-btn"
+                                    Content="{DynamicResource UnblockAll}"
+                                    ToolTip.Tip="{DynamicResource PresetEditToolTip}"
+                                    IsEnabled="{Binding CanEditPreset}"
+                                    Click="UnblockAllBtn_Click"
+                                    Foreground="White" />
+                                <Button
+                                    Classes="main-btn"
+                                    Content="{DynamicResource UnblockSelected}"
+                                    ToolTip.Tip="{DynamicResource PresetEditToolTip}"
+                                    IsEnabled="{Binding CanEditPreset}"
+                                    Click="UnblockSelectedBtn_Click"
+                                    Foreground="White" />
+                            </WrapPanel>
+
                             <Button
                                 Grid.Column="1"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Top"
                                 Classes="main-btn"
                                 Content="{Binding ClusterToggleText}"
                                 ToolTip.Tip="{DynamicResource ClusterUnclusterToolTip}"
                                 IsEnabled="{Binding CanToggleClusterMode}"
                                 Click="ClusterToggleBtn_Click"
-                                HorizontalAlignment="Right"
                                 Foreground="White" />
                         </Grid>
 

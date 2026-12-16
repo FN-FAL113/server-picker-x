@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">Delete selected presets</x:String>
   <x:String x:Key="ApplyPreset">Apply</x:String>
   <x:String x:Key="ApplyPresetToolTip">Apply the selected preset</x:String>
+  <x:String x:Key="PresetEditToolTip">Saved to this preset. The firewall only changes when you press Apply.</x:String>
   <x:String x:Key="PresetsWindowTitle">Presets</x:String>
-  <x:String x:Key="PresetServersHeader">Blocked Servers</x:String>
   <x:String x:Key="BlockedColumnHeader">Blocked</x:String>
   <x:String x:Key="PresetListHeader">Preset</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">Delete the preset '{0}'?</x:String>

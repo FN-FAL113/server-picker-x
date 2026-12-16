@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">Usuń wybrane presety</x:String>
   <x:String x:Key="ApplyPreset">Zastosuj</x:String>
   <x:String x:Key="ApplyPresetToolTip">Zastosuj wybrany preset</x:String>
+  <x:String x:Key="PresetEditToolTip">Zapisywane w tym presecie. Zapora zmieni się dopiero po kliknięciu „Zastosuj”.</x:String>
   <x:String x:Key="PresetsWindowTitle">Presety</x:String>
-  <x:String x:Key="PresetServersHeader">Zablokowane serwery</x:String>
   <x:String x:Key="BlockedColumnHeader">Zablokowany</x:String>
   <x:String x:Key="PresetListHeader">Preset</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">Usunąć preset '{0}'?</x:String>

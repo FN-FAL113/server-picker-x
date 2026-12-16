@@ -240,22 +240,93 @@ namespace ServerPickerX.ViewModels
             return true;
         }
 
-        public async Task PersistSelectedPresetServerKeysAsync()
+        public async Task SetAllServersBlockedAsync(bool isBlocked)
         {
             if (SelectedPresetItem == null)
             {
                 return;
             }
 
-            SelectedPresetItem.BlockedServerKeys = PresetServers
+            foreach (PresetServerModel serverItem in PresetServers)
+            {
+                serverItem.IsBlocked = isBlocked;
+            }
+
+            await PersistSelectedPresetServerKeysAsync();
+        }
+
+        public async Task SetSelectedServersBlockedAsync(IReadOnlyList<PresetServerModel> selectedServers, bool isBlocked)
+        {
+            if (SelectedPresetItem == null)
+            {
+                return;
+            }
+
+            if (selectedServers.Count == 0)
+            {
+                await _messageBoxService.ShowMessageBoxAsync(
+                    _localizationService.GetLocaleValue("MessageBoxInfoTitle"),
+                    _localizationService.GetLocaleValue(isBlocked ? "SelectOneServerToBlockDialogue" : "SelectOneServerToUnblockDialogue")
+                    );
+
+                return;
+            }
+
+            foreach (PresetServerModel serverItem in selectedServers)
+            {
+                serverItem.IsBlocked = isBlocked;
+            }
+
+            await PersistSelectedPresetServerKeysAsync();
+        }
+
+        // The checkbox binding has already changed the clicked server when this runs,
+        // a click inside a multi-row selection gives every selected server the same state
+        public async Task SetClickedServerBlockedAsync(PresetServerModel clickedServer, IReadOnlyList<PresetServerModel> selectedServers)
+        {
+            if (SelectedPresetItem == null)
+            {
+                return;
+            }
+
+            if (selectedServers.Contains(clickedServer))
+            {
+                foreach (PresetServerModel serverItem in selectedServers)
+                {
+                    serverItem.IsBlocked = clickedServer.IsBlocked;
+                }
+            }
+
+            await PersistSelectedPresetServerKeysAsync();
+        }
+
+        public async Task PersistSelectedPresetServerKeysAsync()
+        {
+            // Keep the edited preset, the selection can change while the save is running
+            PresetModel? preset = SelectedPresetItem;
+
+            if (preset == null)
+            {
+                return;
+            }
+
+            List<string> blockedServerKeys = PresetServers
                 .Where(serverItem => serverItem.IsBlocked)
                 .Select(serverItem => serverItem.Key)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(serverKey => serverKey, StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
-            await _jsonSetting.AddOrUpdatePresetAsync(ClonePreset(SelectedPresetItem));
-            await ClearAppliedPresetReferenceIfNeededAsync(SelectedPresetItem.Name);
+            // Nothing changed, so the preset stays applied on the main page
+            if (blockedServerKeys.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(preset.BlockedServerKeys ?? []))
+            {
+                return;
+            }
+
+            preset.BlockedServerKeys = blockedServerKeys;
+
+            await _jsonSetting.AddOrUpdatePresetAsync(ClonePreset(preset));
+            await ClearAppliedPresetReferenceIfNeededAsync(preset.Name);
         }
 
         public async Task ToggleSelectedPresetClusterModeAsync()

@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">Ausgewählte Presets löschen</x:String>
   <x:String x:Key="ApplyPreset">Anwenden</x:String>
   <x:String x:Key="ApplyPresetToolTip">Ausgewähltes Preset anwenden</x:String>
+  <x:String x:Key="PresetEditToolTip">Wird in dieser Voreinstellung gespeichert. Die Firewall ändert sich erst, wenn Sie auf „Anwenden“ klicken.</x:String>
   <x:String x:Key="PresetsWindowTitle">Voreinstellungen</x:String>
-  <x:String x:Key="PresetServersHeader">Blockierte Server</x:String>
   <x:String x:Key="BlockedColumnHeader">Blockiert</x:String>
   <x:String x:Key="PresetListHeader">Voreinstellung</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">Preset '{0}' löschen?</x:String>

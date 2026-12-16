@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">選択したプリセットを削除</x:String>
   <x:String x:Key="ApplyPreset">適用</x:String>
   <x:String x:Key="ApplyPresetToolTip">選択したプリセットを適用</x:String>
+  <x:String x:Key="PresetEditToolTip">このプリセットに保存されます。ファイアウォールは「適用」を押したときだけ変更されます。</x:String>
   <x:String x:Key="PresetsWindowTitle">プリセット</x:String>
-  <x:String x:Key="PresetServersHeader">ブロック中のサーバー</x:String>
   <x:String x:Key="BlockedColumnHeader">ブロック</x:String>
   <x:String x:Key="PresetListHeader">プリセット</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">プリセット '{0}' を削除しますか？</x:String>

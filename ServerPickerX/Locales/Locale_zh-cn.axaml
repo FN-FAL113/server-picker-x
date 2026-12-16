@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">删除所选预设</x:String>
   <x:String x:Key="ApplyPreset">应用</x:String>
   <x:String x:Key="ApplyPresetToolTip">应用所选预设</x:String>
+  <x:String x:Key="PresetEditToolTip">保存到此预设。只有点击“应用”后防火墙才会更改。</x:String>
   <x:String x:Key="PresetsWindowTitle">预设</x:String>
-  <x:String x:Key="PresetServersHeader">已屏蔽服务器</x:String>
   <x:String x:Key="BlockedColumnHeader">已屏蔽</x:String>
   <x:String x:Key="PresetListHeader">预设</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">要删除预设“{0}”吗？</x:String>

@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i="https://github.com/projektanker/icons.avalonia">
   <Design.PreviewWith>
     <Border Padding="20">
       <!-- Add Controls for Previewer Here -->
@@ -31,9 +32,49 @@
         <Setter Property="CaretBrush" Value="White" />
         <Setter Property="SelectionBrush" Value="{DynamicResource AccentBorderBrush}" />
     </Style>
+    <!-- Blocked shows a red no-entry sign instead of a tick, a tick reads as "allowed" -->
     <Style Selector="CheckBox.preset-toggle">
         <Setter Property="Foreground" Value="White" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="FocusBorder"
+                    Width="28"
+                    Height="28"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    BorderThickness="1"
+                    CornerRadius="4">
+                    <Panel>
+                        <Border
+                            Name="EmptyBox"
+                            Width="18"
+                            Height="18"
+                            BorderBrush="{TemplateBinding Foreground}"
+                            BorderThickness="2"
+                            CornerRadius="3" />
+                        <i:Icon
+                            Name="BlockedIcon"
+                            Value="mdi-cancel"
+                            FontSize="24"
+                            Foreground="#FF8080"
+                            IsVisible="False" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:checked /template/ Border#EmptyBox">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:checked /template/ i|Icon#BlockedIcon">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:focus-visible /template/ Border#FocusBorder">
+            <Setter Property="BorderBrush" Value="#00d9ff" />
+        </Style>
     </Style>
 </Styles>
