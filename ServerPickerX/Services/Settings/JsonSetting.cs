@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ServerPickerX.Settings
@@ -58,6 +59,9 @@ namespace ServerPickerX.Settings
         private IMessageBoxService _messageBoxService { get; set; }
         [JsonIgnore]
         private ILoggerService _loggerService { get; set; }
+
+        [JsonIgnore]
+        private readonly SemaphoreSlim _saveLock = new(1, 1);
 
         public JsonSetting() {}
 
@@ -115,18 +119,19 @@ namespace ServerPickerX.Settings
 
         // Reflection is partially used here and might not be trim-compatible
         // unless JsonSerializerIsReflectionEnabledByDefault is set to true in .csproj
-        public async Task<bool> SaveSettingsAsync()
+        public virtual async Task<bool> SaveSettingsAsync()
         {
+            // Saves that start while another one is still writing would fail to open the file, so they wait their turn
+            await _saveLock.WaitAsync();
+
             try
             {
-                // an extra curly brace is being added when serializing,
-                // remove the contents first then serialize data to file
-                await File.WriteAllTextAsync(jsonFilePath, String.Empty);
+                // Serialize before the first write await, asynchronous serialization continues on another thread
+                // while the window keeps changing the same presets and fails with "Collection was modified"
+                byte[] json = JsonSerializer.SerializeToUtf8Bytes(this, serializerOptions);
 
-                // open existing local json settings and deserialize it back to its complex form
-                using FileStream file = File.OpenWrite(jsonFilePath);
-
-                await JsonSerializer.SerializeAsync(file, this, serializerOptions);
+                // Replaces the whole file, so no leftover characters from a longer previous version remain
+                await File.WriteAllBytesAsync(jsonFilePath, json);
 
                 return true;
             }
@@ -137,6 +142,10 @@ namespace ServerPickerX.Settings
                 await _messageBoxService.ShowMessageBoxAsync("Error", "An error has occured while saving json settings");
 
                 return false;
+            }
+            finally
+            {
+                _saveLock.Release();
             }
         }
 
