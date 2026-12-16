@@ -91,7 +91,7 @@ namespace ServerPickerX.Models
                         bestRelay = relay;
                     }
                 }
-                catch (Exception ex) when(ex is OperationCanceledException) { }
+                catch (Exception ex) when (IsPingFailure(ex)) { }
             }
 
             // A newer ping of this server cancelled this one, leave the results to it
@@ -125,7 +125,7 @@ namespace ServerPickerX.Models
                             finalBestRtt = Math.Min(finalBestRtt, rtt.Value);
                         }
                     }
-                    catch (Exception ex) when (ex is OperationCanceledException) { }
+                    catch (Exception ex) when (IsPingFailure(ex)) { }
                 }
 
                 if (cancelToken.IsCancellationRequested)
@@ -143,6 +143,13 @@ namespace ServerPickerX.Models
                 PacketLoss = "";
                 Status = "❌";
             }
+        }
+
+        // PingServer is async void, an exception escaping it would terminate the app.
+        // A relay that cannot be pinged only counts as a failed probe.
+        private static bool IsPingFailure(Exception ex)
+        {
+            return ex is OperationCanceledException or PingException or FormatException or ArgumentException;
         }
     }
 }
