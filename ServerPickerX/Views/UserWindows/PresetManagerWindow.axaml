@@ -9,7 +9,7 @@
         x:Class="ServerPickerX.Views.PresetManagerWindow"
         x:DataType="viewmodels:PresetManagerWindowViewModel"
         FontWeight="SemiBold"
-        Width="996"
+        Width="1020"
         Height="610"
         WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True"
@@ -46,7 +46,7 @@
 
             <Grid Grid.Row="1" Margin="8,8,8,8">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="300" MinWidth="260" MaxWidth="400"/>
+                    <ColumnDefinition Width="330" MinWidth="260" MaxWidth="400"/>
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
