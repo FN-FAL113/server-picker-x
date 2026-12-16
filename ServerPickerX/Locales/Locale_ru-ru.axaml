@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">Удалить выбранные пресеты</x:String>
   <x:String x:Key="ApplyPreset">Применить</x:String>
   <x:String x:Key="ApplyPresetToolTip">Применить выбранный пресет</x:String>
+  <x:String x:Key="PresetEditToolTip">Сохраняется в этом пресете. Брандмауэр изменится только после нажатия «Применить».</x:String>
   <x:String x:Key="PresetsWindowTitle">Пресеты</x:String>
-  <x:String x:Key="PresetServersHeader">Заблокированные серверы</x:String>
   <x:String x:Key="BlockedColumnHeader">Блок</x:String>
   <x:String x:Key="PresetListHeader">Пресет</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">Удалить пресет '{0}'?</x:String>

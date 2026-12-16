@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">Seçili ön ayarları sil</x:String>
   <x:String x:Key="ApplyPreset">Uygula</x:String>
   <x:String x:Key="ApplyPresetToolTip">Seçili ön ayarı uygula</x:String>
+  <x:String x:Key="PresetEditToolTip">Bu ön ayara kaydedilir. Güvenlik duvarı yalnızca Uygula düğmesine bastığınızda değişir.</x:String>
   <x:String x:Key="PresetsWindowTitle">Ön Ayarlar</x:String>
-  <x:String x:Key="PresetServersHeader">Engellenen sunucular</x:String>
   <x:String x:Key="BlockedColumnHeader">Engelli</x:String>
   <x:String x:Key="PresetListHeader">Ön Ayar</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">'{0}' ön ayarı silinsin mi?</x:String>

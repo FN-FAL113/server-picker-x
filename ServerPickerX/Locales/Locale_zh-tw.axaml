@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">刪除所選預設集</x:String>
   <x:String x:Key="ApplyPreset">套用</x:String>
   <x:String x:Key="ApplyPresetToolTip">套用所選預設集</x:String>
+  <x:String x:Key="PresetEditToolTip">儲存到此預設集。只有按下「套用」後防火牆才會變更。</x:String>
   <x:String x:Key="PresetsWindowTitle">預設集</x:String>
-  <x:String x:Key="PresetServersHeader">已封鎖的伺服器</x:String>
   <x:String x:Key="BlockedColumnHeader">已封鎖</x:String>
   <x:String x:Key="PresetListHeader">預設集</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">要刪除預設集「{0}」嗎？</x:String>

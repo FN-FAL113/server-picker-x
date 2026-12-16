@@ -40,8 +40,8 @@
   <x:String x:Key="DeletePresetToolTip">Ta bort markerade förinställningar</x:String>
   <x:String x:Key="ApplyPreset">Verkställ</x:String>
   <x:String x:Key="ApplyPresetToolTip">Verkställ vald förinställning</x:String>
+  <x:String x:Key="PresetEditToolTip">Sparas i den här förinställningen. Brandväggen ändras först när du klickar på Verkställ.</x:String>
   <x:String x:Key="PresetsWindowTitle">Förinställningar</x:String>
-  <x:String x:Key="PresetServersHeader">Blockerade servrar</x:String>
   <x:String x:Key="BlockedColumnHeader">Blockerad</x:String>
   <x:String x:Key="PresetListHeader">Förinställning</x:String>
   <x:String x:Key="PresetDeleteConfirmDialogue">Ta bort förinställningen '{0}'?</x:String>

@@ -220,15 +220,55 @@ namespace ServerPickerX.Views
             vm.SortPresets(_presetSortDirection.Value);
         }
 
+        // Marking servers keeps the current order, re-sorting rebuilds the list and resets its scroll position and selection
         private async void BlockedCheckBox_Click(object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is not PresetManagerWindowViewModel vm || sender is not CheckBox { DataContext: PresetServerModel clickedServer })
+            {
+                return;
+            }
+
+            await vm.SetClickedServerBlockedAsync(clickedServer, GetSelectedServerItems());
+        }
+
+        private async void BlockAllBtn_Click(object? sender, RoutedEventArgs e)
         {
             if (DataContext is not PresetManagerWindowViewModel vm)
             {
                 return;
             }
 
-            await vm.PersistSelectedPresetServerKeysAsync();
-            ReapplyServerSortIfNeeded();
+            await vm.SetAllServersBlockedAsync(true);
+        }
+
+        private async void BlockSelectedBtn_Click(object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is not PresetManagerWindowViewModel vm)
+            {
+                return;
+            }
+
+            await vm.SetSelectedServersBlockedAsync(GetSelectedServerItems(), true);
+        }
+
+        private async void UnblockAllBtn_Click(object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is not PresetManagerWindowViewModel vm)
+            {
+                return;
+            }
+
+            await vm.SetAllServersBlockedAsync(false);
+        }
+
+        private async void UnblockSelectedBtn_Click(object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is not PresetManagerWindowViewModel vm)
+            {
+                return;
+            }
+
+            await vm.SetSelectedServersBlockedAsync(GetSelectedServerItems(), false);
         }
 
         private async void ServerItemsGrid_KeyDown(object? sender, KeyEventArgs e)
@@ -238,14 +278,7 @@ namespace ServerPickerX.Views
                 return;
             }
 
-            if (ServerItemsGrid.SelectedItems.Count == 0)
-            {
-                return;
-            }
-
-            List<PresetServerModel> selectedItems = ServerItemsGrid.SelectedItems
-                .OfType<PresetServerModel>()
-                .ToList();
+            List<PresetServerModel> selectedItems = GetSelectedServerItems();
 
             if (selectedItems.Count == 0)
             {
@@ -256,13 +289,16 @@ namespace ServerPickerX.Views
 
             bool shouldBlock = selectedItems.Any(serverItem => !serverItem.IsBlocked);
 
-            foreach (PresetServerModel serverItem in selectedItems)
-            {
-                serverItem.IsBlocked = shouldBlock;
-            }
+            await vm.SetSelectedServersBlockedAsync(selectedItems, shouldBlock);
+        }
 
-            await vm.PersistSelectedPresetServerKeysAsync();
-            ReapplyServerSortIfNeeded();
+        private List<PresetServerModel> GetSelectedServerItems()
+        {
+            IEnumerable selectedItems = ServerItemsGrid.SelectedItems ?? System.Array.Empty<object>();
+
+            return selectedItems
+                .OfType<PresetServerModel>()
+                .ToList();
         }
 
         private void ServerItemsGrid_Sorting(object? sender, DataGridColumnEventArgs e)
